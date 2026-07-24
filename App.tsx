@@ -9,7 +9,12 @@ export default function App() {
   const [weather, setWeather] = useState<any>(null)
 
 
+
   const getWeather = async () => {
+
+
+
+
     if (city.trim() === "") {
       Alert.alert("Please enter the city")
       return
@@ -54,11 +59,15 @@ export default function App() {
 
         <Text style={styles.label}>Enter City</Text>
 
-        <TextInput style={styles.input} placeholder='Enter city name...'
-          value={city} onChangeText={setCity} autoCapitalize='words' returnKeyType='search' onSubmitEditing={getWeather} />
+        <TextInput style={styles.input} placeholder='Search City...'
+          value={city} onChangeText={setCity} autoCapitalize='none' autoCorrect={false}
+          returnKeyType='search' onSubmitEditing={getWeather} />
 
         <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} onPress={getWeather}>
-          <Text style={styles.btnText}>Get Weather </Text>
+
+          <Text style={styles.btnText}>
+            Get Weather
+          </Text>
         </Pressable>
 
         {weather && (
@@ -154,6 +163,7 @@ const styles = StyleSheet.create({
     padding: 20,
     borderWidth: 1,
     borderColor: "#B3DAFF",
+    elevation: 8
   },
   weatherIcon: {
     width: 120,
