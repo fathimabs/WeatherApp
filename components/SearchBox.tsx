@@ -4,43 +4,53 @@ type SearchBoxProp = {
     city: string,
     setCity: (text: string) => void;
     getWeather: () => void;
-
+    getCurrentLocationWeather: () => void
 }
 
-export default function SearchBox({ city, setCity, getWeather }: SearchBoxProp) {
+export default function SearchBox({ city, setCity, getWeather, getCurrentLocationWeather }: SearchBoxProp) {
     return (
 
-            <View style={styles.card}>
+        <View style={styles.card}>
 
-                <Text style={styles.title}>Weather App</Text>
+            <Text style={styles.title}>Weather App</Text>
 
-                <Text style={styles.label}>Enter City</Text>
+            <Text style={styles.label}>Enter City</Text>
 
-                <TextInput style={styles.input}
-                    placeholder='Search City...'
-                    value={city}
-                    onChangeText={setCity}
-                    autoCapitalize='none'
-                    autoCorrect={false}
-                    returnKeyType='search'
-                    onSubmitEditing={getWeather} />
+            <TextInput style={styles.input}
+                placeholder='Search City...'
+                value={city}
+                onChangeText={setCity}
+                autoCapitalize='none'
+                autoCorrect={false}
+                returnKeyType='search'
+                onSubmitEditing={getWeather} />
 
-                <Pressable style={({ pressed }) => [styles.button,
-                pressed && styles.buttonPressed]}
-                    onPress={getWeather}>
+            <Pressable style={({ pressed }) => [styles.button,
+            pressed && styles.buttonPressed]}
+                onPress={getWeather}>
 
-                    <Text style={styles.btnText}>
-                        Get Weather
-                    </Text>
-                </Pressable>
+                <Text style={styles.btnText}>
+                    Get Weather
+                </Text>
+            </Pressable>
+            <Pressable
+                style={styles.locationButton}
+                onPress={getCurrentLocationWeather}
+            >
 
-            </View>
-      
+                <Text style={styles.btnText}>
+                    📍 Use Current Location
+                </Text>
+
+            </Pressable>
+
+        </View>
+
     )
 }
 
 const styles = StyleSheet.create({
-   
+
     card: {
         width: 340,
         backgroundColor: "#fff",
@@ -85,6 +95,15 @@ const styles = StyleSheet.create({
         color: "#fff",
         fontWeight: "bold",
         fontSize: 16
+    },
+    locationButton: {
+        backgroundColor: "#4CAF50",
+        paddingVertical: 12,
+        borderRadius: 8,
+        alignItems: "center",
+        width: "100%",
+        marginTop: 10,
+        elevation: 5,
     },
 
 })

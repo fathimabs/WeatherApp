@@ -11,30 +11,43 @@ export default function WeatherBackground({ weather, children }: WeatherBackgrou
 
 
     const getWeatherBackground = () => {
+
         if (!weather) {
             return "#f5f5f5"
         }
-        const condition = weather.weather[0].main;
+        const condition = weather.weather[0]?.main;
 
         switch (condition) {
+
             case "Clear":
-                return "#FFD54F"; // sunny yellow
+                return "#87CEEB";
+            // ☀️ Sky blue sunny day
 
             case "Clouds":
-                return "#90CAF9"; // cloudy blue
+                return "#B8C6DB";
+            // ☁️ Cloudy gray-blue
 
             case "Rain":
             case "Drizzle":
-                return "#64B5F6"; // rain blue
+                return "#5B86E5";
+            // 🌧 Deep rainy blue
 
             case "Thunderstorm":
-                return "#9575CD"; // purple
+                return "#4B3F72";
+            // ⛈ Dark purple storm
 
             case "Snow":
-                return "#E3F2FD"; // snow
+                return "#DDEEFF";
+            // ❄️ Snow white-blue
+
+            case "Mist":
+            case "Fog":
+            case "Haze":
+                return "#C9D6DF";
+            // 🌫 Fog gray
 
             default:
-                return "#f5f5f5";
+                return "#F1F5F9";
         }
     }
 
