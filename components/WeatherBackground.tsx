@@ -1,66 +1,67 @@
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { WeatherData } from "../types/weather";
 
 type WeatherBackgroundProps = {
-    weather: WeatherData | null,
-    children: React.ReactNode
-}
+  weather: WeatherData | null;
+  children: React.ReactNode;
+};
 
 export default function WeatherBackground({ weather, children }: WeatherBackgroundProps) {
 
+  const getWeatherBackground = () => {
 
-
-    const getWeatherBackground = () => {
-
-        if (!weather) {
-            return "#f5f5f5"
-        }
-        const condition = weather.weather[0]?.main;
-
-        switch (condition) {
-
-            case "Clear":
-                return "#87CEEB";
-            // ☀️ Sky blue sunny day
-
-            case "Clouds":
-                return "#B8C6DB";
-            // ☁️ Cloudy gray-blue
-
-            case "Rain":
-            case "Drizzle":
-                return "#5B86E5";
-            // 🌧 Deep rainy blue
-
-            case "Thunderstorm":
-                return "#4B3F72";
-            // ⛈ Dark purple storm
-
-            case "Snow":
-                return "#DDEEFF";
-            // ❄️ Snow white-blue
-
-            case "Mist":
-            case "Fog":
-            case "Haze":
-                return "#C9D6DF";
-            // 🌫 Fog gray
-
-            default:
-                return "#F1F5F9";
-        }
+    if (!weather) {
+      return "#EEF4FF"
     }
+    switch (weather.weather[0].main) {
+      case "Clear":
+        return "#8ED6FF"
 
-    return (
-        <View
-            style={{
-                flex: 1,
-                backgroundColor: getWeatherBackground(),
-                justifyContent: "center",
-                alignItems: "center",
-            }}
-        >
-            {children}
-        </View>
-    )
+      case "Clouds":
+        return "#C7D2E3"
+
+      case "Rain":
+        return "#5B7FFF"
+
+      case "Drizzle":
+        return "#6D9EEB"
+
+      case "Thunderstorm":
+        return "#4B4E6D"
+
+      case "Snow":
+        return "#F5FAFF"
+      case "Mist":
+      case "Fog":
+      case "Haze":
+        return "#D7DEE8"
+
+      default:
+        return "#EEF4FF"
+    }
+  };
+
+  return (
+    <View style={[styles.container, { backgroundColor: getWeatherBackground() }]} >
+
+      <View style={styles.content}>
+
+        {children}
+
+      </View>
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+
+  content: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 18,
+    paddingVertical: 20,
+  },
+});
